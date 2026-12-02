@@ -126,7 +126,7 @@ export const CONTEXT_INAINTE: IntrebareContext[] = [
   {
     id: "situatia",
     intrebare: "Unde te afli acum în relație?",
-    ajutor: "Alege varianta cea mai apropiată. Din ea reiese ce parte a ghidului ți se potrivește.",
+    ajutor: "Alege varianta cea mai apropiată. Din ea reiese ce ghid ți se potrivește.",
     tip: "single",
     optiuni: [...SITUATII],
   },
@@ -159,7 +159,7 @@ export const CONTEXT_DUPA: IntrebareContext[] = [
     id: "povestea",
     intrebare: "Vrei să-mi spui, cu cuvintele tale, ce se întâmplă?",
     ajutor:
-      "Opțional. Dacă alegi partea ghidului, raportul tău personal pornește de aici. Nu scrie nume sau date care te pot identifica.",
+      "Opțional. Dacă alegi ghidul, raportul tău personal pornește de aici. Nu scrie nume sau date care te pot identifica.",
     tip: "long",
     optional: true,
   },
@@ -322,7 +322,7 @@ export const CHESTIONARE: Chestionar[] = [
     niveluri: {
       liniste: {
         titlu: "Treci prin despărțire cu resurse",
-        text: "Despărțirea doare, dar din răspunsurile tale reiese că ai sprijin și spațiu să o înțelegi. Partea aceasta a ghidului te ajută să păstrezi direcția și în momentele grele.",
+        text: "Despărțirea doare, dar din răspunsurile tale reiese că ai sprijin și spațiu să o înțelegi. Ghidul acesta te ajută să păstrezi direcția și în momentele grele.",
       },
       atentie: {
         titlu: "Ești în mijlocul procesului emoțional al despărțirii",
@@ -402,7 +402,7 @@ export const CHESTIONARE: Chestionar[] = [
     niveluri: {
       liniste: {
         titlu: "Închei relația cu pași limpezi",
-        text: "Răspunsurile tale arată un divorț care, deși dureros, e gestionat cu claritate. Partea aceasta a ghidului te ajută să închei bine și să pornești mai departe.",
+        text: "Răspunsurile tale arată un divorț care, deși dureros, e gestionat cu claritate. Ghidul acesta te ajută să închei bine și să pornești mai departe.",
       },
       atentie: {
         titlu: "Ești la mijlocul drumului",
@@ -482,7 +482,7 @@ export const CHESTIONARE: Chestionar[] = [
     niveluri: {
       liniste: {
         titlu: "Copilul e protejat în despărțirea voastră",
-        text: "Din răspunsurile tale, reușiți să-l țineți pe copil departe de conflict și să-i dați stabilitate. Partea aceasta a ghidului vă ajută să rămâneți așa, pe fiecare etapă de vârstă.",
+        text: "Din răspunsurile tale, reușiți să-l țineți pe copil departe de conflict și să-i dați stabilitate. Ghidul acesta vă ajută să rămâneți așa, pe fiecare etapă de vârstă.",
       },
       atentie: {
         titlu: "Copilul simte despărțirea și are nevoie de voi",
@@ -562,7 +562,7 @@ export const CHESTIONARE: Chestionar[] = [
     niveluri: {
       liniste: {
         titlu: "Funcționați ca o echipă de părinți",
-        text: "Din răspunsurile tale, co-parentajul vostru îi dă copilului ce are nevoie: stabilitate și doi părinți care cooperează. Partea aceasta a ghidului vă ajută să păstrați direcția.",
+        text: "Din răspunsurile tale, co-parentajul vostru îi dă copilului ce are nevoie: stabilitate și doi părinți care cooperează. Ghidul acesta vă ajută să păstrați direcția.",
       },
       atentie: {
         titlu: "Co-parentajul merge, dar cu fisuri",
@@ -642,7 +642,7 @@ export const CHESTIONARE: Chestionar[] = [
     niveluri: {
       liniste: {
         titlu: "Familia voastră se așază",
-        text: "Din răspunsurile tale, familia recompusă își găsește ritmul: roluri tot mai clare și copii care își fac loc. Partea aceasta a ghidului vă ajută să consolidați ce ați construit.",
+        text: "Din răspunsurile tale, familia recompusă își găsește ritmul: roluri tot mai clare și copii care își fac loc. Ghidul acesta vă ajută să consolidați ce ați construit.",
       },
       atentie: {
         titlu: "Familia nouă e în plin proces de adaptare",

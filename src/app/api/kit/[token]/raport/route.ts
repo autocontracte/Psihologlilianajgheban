@@ -30,7 +30,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ tok
       return new NextResponse(new Uint8Array(bytes), {
         headers: {
           "Content-Type": "application/pdf",
-          "Content-Disposition": `attachment; filename*=UTF-8''${encodeURIComponent(`Ghidul-tau-Partea-${pe.parte.nr}-Liliana-Jgheban.pdf`)}`,
+          "Content-Disposition": `attachment; filename*=UTF-8''${encodeURIComponent(`Raport-si-Ghidul-${pe.parte.nr}-Liliana-Jgheban.pdf`)}`,
           "Cache-Control": "private, no-store",
         },
       });

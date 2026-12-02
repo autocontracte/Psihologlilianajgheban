@@ -12,7 +12,7 @@
 
 export const PRET_PARTE_BANI = 4900; // 49 lei
 export const PRET_PARTE_LEI = PRET_PARTE_BANI / 100;
-export const NUME_GHID = "Ghid practic despre cuplu, divorț și familie";
+export const NUME_GHID = "Ghiduri despre cuplu, divorț și familie";
 
 export type Parte = {
   nr: number;
@@ -79,4 +79,4 @@ export const PARTI: Parte[] = [
 ];
 
 export const parte = (nr: number | null | undefined) => PARTI.find((p) => p.nr === nr) ?? null;
-export const numeParte = (p: Parte) => `Partea ${p.nr}: ${p.titlu}`;
+export const numeParte = (p: Parte) => `Ghidul ${p.nr}: ${p.titlu}`;

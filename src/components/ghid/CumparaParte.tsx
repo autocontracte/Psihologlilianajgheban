@@ -69,7 +69,7 @@ export function CumparaParte({
 
   return (
     <div>
-      <div className="grid gap-2.5" role="radiogroup" aria-label="Partea din ghid">
+      <div className="grid gap-2.5" role="radiogroup" aria-label="Alege ghidul">
         {vizibile.map((p) => {
           const ales = p.nr === parte;
           return (
@@ -93,10 +93,10 @@ export function CumparaParte({
               <span className="min-w-0 flex-1">
                 <span className="flex flex-wrap items-center gap-2">
                   <span className="font-display text-[1.1rem] text-ink">
-                    Partea {p.nr}: {p.titlu}
+                    Ghidul {p.nr}: {p.titlu}
                   </span>
                   {p.nr === recomandata && (
-                    <span className="bg-sage-pale px-2 py-0.5 font-sans text-[0.72rem] text-sage">Recomandată pentru tine</span>
+                    <span className="bg-sage-pale px-2 py-0.5 font-sans text-[0.72rem] text-sage">Recomandat pentru tine</span>
                   )}
                 </span>
                 <span className="mt-1 block font-sans text-[0.84rem] leading-relaxed text-ink-soft">{p.pentruCine}</span>
@@ -112,7 +112,7 @@ export function CumparaParte({
           className="mt-3 inline-flex items-center gap-1.5 font-sans text-[0.84rem] text-ink-soft underline-offset-4 hover:text-ink hover:underline"
         >
           <ChevronDown className="h-4 w-4" aria-hidden />
-          Vezi celelalte părți
+          Vezi celelalte ghiduri
         </button>
       )}
 
@@ -121,7 +121,7 @@ export function CumparaParte({
           "Raportul tău personal, pe ecran și în PDF",
           "Analiza celor trei zone și ce poți face",
           "Plan concret pentru următoarele 30 de zile",
-          `Partea ${aleasa.nr} din ghid (${aleasa.pagini} de pagini), în același PDF`,
+          `Ghidul ${aleasa.nr} (${aleasa.pagini} de pagini), în același PDF`,
         ].map((t) => (
           <li key={t} className="flex items-start gap-2.5 font-sans text-[0.88rem] text-ink">
             <Check className="mt-0.5 h-4 w-4 shrink-0 text-periwinkle" aria-hidden />
@@ -148,7 +148,7 @@ export function CumparaParte({
 
       {!platesteActiv && (
         <p className="mt-5 border-l-2 border-sage bg-sage-pale px-5 py-3 font-sans text-[0.83rem] leading-relaxed text-ink-soft">
-          În perioada de testare primești partea <span className="font-semibold text-ink">gratuit</span>. Plata de{" "}
+          În perioada de testare primești ghidul <span className="font-semibold text-ink">gratuit</span>. Plata de{" "}
           {PRET_PARTE_LEI} lei se activează în curând.
         </p>
       )}
@@ -170,8 +170,8 @@ export function CumparaParte({
             ? "Se deschide plata…"
             : "Se pregătește…"
           : platesteActiv
-            ? `Obține partea ${aleasa.nr} pentru ${PRET_PARTE_LEI} de lei`
-            : `Primește partea ${aleasa.nr} gratuit`}
+            ? `Obține ghidul ${aleasa.nr} pentru ${PRET_PARTE_LEI} de lei`
+            : `Primește ghidul ${aleasa.nr} gratuit`}
       </button>
       <p className="mt-3 text-center font-sans text-[0.76rem] leading-relaxed text-ink-muted">
         {platesteActiv ? "Plată sigură prin Stripe, acces imediat. " : "Acces imediat. "}Raportul e confidențial și rămâne doar al tău.

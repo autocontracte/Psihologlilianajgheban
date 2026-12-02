@@ -191,19 +191,19 @@ async function emailuriParte(email: string | null, link: string, nume: string, p
     await trimiteEmail({
       to: email,
       replyTo: SITE.email,
-      subject: `Ghidul tău: „${nume}”`,
+      subject: `„${nume}” e gata`,
       ...compuneEmail({
         eticheta: "Ghidul tău",
         titlu: nume,
-        previzualizare: "Raportul tău personal și partea ta din ghid te așteaptă.",
+        previzualizare: "Raportul tău personal și ghidul tău te așteaptă.",
         salut: "Bună,",
         semnatura: true,
         paragrafe: [
-          `Îți mulțumesc că ai ales „${nume}” din ghidul practic despre cuplu, divorț și familie. Raportul tău personal și partea ta din ghid sunt pe pagina ta, oricând vrei să revii la ele.`,
+          `Îți mulțumesc că ai ales „${nume}”. Raportul tău personal și ghidul sunt pe pagina ta, oricând vrei să revii la ele.`,
         ],
         buton: { text: "Deschide raportul", href: link },
         dupaDetalii: [
-          `Raportul personal se scrie pe baza răspunsurilor tale și e gata în câteva minute. De pe aceeași pagină descarci un singur PDF: raportul tău, urmat de partea din ghid (${pagini} de pagini).`,
+          `Raportul personal se scrie pe baza răspunsurilor tale și e gata în câteva minute. De pe aceeași pagină descarci un singur PDF: raportul tău, urmat de ghid (${pagini} de pagini).`,
           "Păstrează acest email: linkul e doar al tău. Dacă după ce citești simți nevoia să vorbim, te poți programa oricând.",
         ],
         linkuri: [{ text: "Programează o ședință", href: `${SITE.url}/programari` }],

@@ -6,7 +6,7 @@ import { testComplet } from "@/lib/kit/test";
 import { SITE } from "@/content/site";
 import { dateParte } from "@/lib/ghid/comanda";
 import { complet } from "@/lib/ghid/chestionare";
-import { NUME_GHID, numeParte, PRET_PARTE_BANI } from "@/lib/ghid/parti";
+import { numeParte, PRET_PARTE_BANI } from "@/lib/ghid/parti";
 
 /** POST — pornește plata trusei (89 lei). Suma vine de pe server, nu din browser. */
 export async function POST(_request: Request, { params }: { params: Promise<{ token: string }> }) {
@@ -42,8 +42,8 @@ export async function POST(_request: Request, { params }: { params: Promise<{ to
             unit_amount: pret,
             product_data: pe
               ? {
-                  name: `${numeParte(pe.parte)}, din ${NUME_GHID}`,
-                  description: `Raport personal pe răspunsurile tale și partea din ghid (PDF, ${pe.parte.pagini} de pagini)`,
+                  name: numeParte(pe.parte),
+                  description: `Raport personal pe răspunsurile tale și ghidul (PDF, ${pe.parte.pagini} de pagini)`,
                 }
               : {
                   name: `Trusa de ajutor „${NUME_KIT}”`,

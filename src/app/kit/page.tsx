@@ -11,7 +11,7 @@ import { IconArrow, IconCheck } from "@/components/ui/Icons";
 import { INTREBARI_FRECVENTE } from "@/lib/kit/faq";
 import { AnaPanou } from "@/components/ana/AnaPanou";
 import { CHESTIONARE } from "@/lib/ghid/chestionare";
-import { NUME_GHID, PARTI, PRET_PARTE_LEI } from "@/lib/ghid/parti";
+import { numeParte, PARTI, PRET_PARTE_LEI } from "@/lib/ghid/parti";
 import { SITE } from "@/content/site";
 import { Carte3D, clasaInteractiv } from "@/components/ghid/Carte3D";
 import { Telefon3D } from "@/components/ghid/Telefon3D";
@@ -28,7 +28,7 @@ import { DeschideGhidGeneral } from "@/components/ghid/DeschideGhidGeneral";
 
 export const metadata: Metadata = metaPagina({
   titlu: "Ghiduri despre cuplu, despărțire și familie, cu chestionar gratuit",
-  descriere: `Chestionare gratuite pentru cupluri cu sau fără probleme, despărțire, divorț cu sau fără copii și viața după divorț. Afli unde ești și ce parte din ghidul psihoterapeutului Liliana Jgheban ți se potrivește: ${PRET_PARTE_LEI} lei, cu raport personal.`,
+  descriere: `Chestionare gratuite pentru cupluri cu sau fără probleme, despărțire, divorț cu sau fără copii și viața după divorț. Afli unde ești și care dintre ghidurile psihoterapeutului Liliana Jgheban ți se potrivește: ${PRET_PARTE_LEI} lei, cu raport personal.`,
   cale: "/kit",
 });
 
@@ -40,8 +40,8 @@ const STATISTICI = [
 
 const PASI = [
   { icon: ClipboardList, nr: "01", titlu: "Chestionarul, gratuit", text: "Alegi situația ta și răspunzi la câteva întrebări. În jur de 5 minute, fără cont." },
-  { icon: Sparkles, nr: "02", titlu: "Rezultatul, imediat", text: "Vezi o interpretare generală pe trei zone și afli ce parte a ghidului ți se potrivește." },
-  { icon: FileText, nr: "03", titlu: `Partea ta, ${PRET_PARTE_LEI} lei`, text: "Raportul tău personal, scris pe răspunsurile tale, și partea din ghid, într-un singur PDF." },
+  { icon: Sparkles, nr: "02", titlu: "Rezultatul, imediat", text: "Vezi o interpretare generală pe trei zone și afli ce ghid ți se potrivește." },
+  { icon: FileText, nr: "03", titlu: `Ghidul tău, ${PRET_PARTE_LEI} lei`, text: "Raportul tău personal, scris pe răspunsurile tale, și ghidul ales, într-un singur PDF." },
   { icon: CalendarDays, nr: "04", titlu: "Pasul următor", text: "Citești, revii, iar dacă simți nevoia, te programezi la o ședință cu Liliana." },
 ];
 
@@ -64,25 +64,25 @@ export default function KitPage() {
               </h1>
               <p className="mt-6 max-w-xl font-sans text-[1.04rem] leading-[1.85] text-ink-soft">
                 Un chestionar scurt, ales după situația ta: o criză de cuplu, o despărțire, un divorț cu sau fără copii,
-                viața după el sau o familie nouă. Afli unde ești și ce parte din ghidul Lilianei Jgheban, psihoterapeut, te
+                viața după el sau o familie nouă. Afli unde ești și care dintre ghidurile Lilianei Jgheban, psihoterapeut, te
                 poate ajuta acum.
               </p>
               <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
                 <DeschideGhidGeneral
                   className="group inline-flex items-center justify-center gap-3 bg-periwinkle px-8 py-4 font-sans text-[0.97rem] text-cream shadow-[0_18px_40px_-18px_rgba(110,133,103,0.9)] transition-colors hover:bg-ink"
                 >
-                  Află de ce parte ai nevoie
+                  Află de ce ghid ai nevoie
                   <IconArrow className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
                 </DeschideGhidGeneral>
                 <span className="font-sans text-[0.86rem] text-ink-muted">
-                  Gratuit, fără cont. Partea ta din ghid: {PRET_PARTE_LEI} lei.
+                  Gratuit, fără cont. Ghidul tău: {PRET_PARTE_LEI} lei.
                 </span>
               </div>
               <ul className="mt-9 grid max-w-lg grid-cols-3 gap-4 border-t border-ink/10 pt-6">
                 {[
-                  { cifra: "4", text: "părți din ghid" },
+                  { cifra: "4", text: "ghiduri" },
                   { cifra: "5 min", text: "un chestionar" },
-                  { cifra: "1 PDF", text: "raport + partea ta" },
+                  { cifra: "1 PDF", text: "raport + ghidul tău" },
                 ].map((x) => (
                   <li key={x.text}>
                     <p className="font-display text-[1.7rem] leading-none text-ink">{x.cifra}</p>
@@ -118,7 +118,7 @@ export default function KitPage() {
                 />
                 <Telefon3D className="absolute left-[54%] top-[0%] w-[38%] -translate-x-1/2 sm:top-[4%] sm:w-[38%]" />
                 <div className="glass-strong absolute bottom-[8%] right-[0%] hidden p-4 sm:block">
-                  <p className="font-sans text-[0.75rem] text-ink-muted">Partea ta, cu raport personal</p>
+                  <p className="font-sans text-[0.75rem] text-ink-muted">Ghidul tău, cu raport personal</p>
                   <p className="font-display text-[1.9rem] leading-none text-ink">
                     {PRET_PARTE_LEI} <span className="text-[1rem] text-ink-soft">lei</span>
                   </p>
@@ -135,7 +135,7 @@ export default function KitPage() {
             <Reveal className="text-center">
               <p className="font-sans text-[0.85rem] text-periwinkle">Chestionarul general</p>
               <h2 className="mt-4 font-display text-4xl leading-tight text-ink sm:text-5xl">
-                Află de ce parte <em className="not-italic text-periwinkle">ai nevoie</em>
+                Află de ce ghid <em className="not-italic text-periwinkle">ai nevoie</em>
               </h2>
               <p className="mx-auto mt-5 max-w-xl font-sans text-[0.98rem] leading-[1.85] text-ink-soft">
                 Câteva întrebări despre situația ta, apoi căutăm ghidul potrivit. Continui direct cu chestionarul lui, fără să le mai dai încă o
@@ -155,11 +155,11 @@ export default function KitPage() {
             <Reveal className="mx-auto max-w-3xl text-center">
               <p className="font-sans text-[0.85rem] text-periwinkle">Sau alege direct</p>
               <h2 className="mt-4 font-display text-4xl leading-tight text-ink sm:text-5xl">
-                Patru părți. Alege-o pe <em className="not-italic text-periwinkle">a ta</em>.
+                Patru ghiduri. Alege-l pe <em className="not-italic text-periwinkle">al tău</em>.
               </h2>
               <p className="mt-5 font-sans text-[0.98rem] leading-[1.85] text-ink-soft">
-                La fiecare parte duce un chestionar gratuit, ales după situația ta. Rezultatul îți spune oricum dacă ți se
-                potrivește alta.
+                La fiecare ghid duce un chestionar gratuit, ales după situația ta. Rezultatul îți spune oricum dacă ți se
+                potrivește altul.
               </p>
             </Reveal>
             <div className="mt-16 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
@@ -173,7 +173,7 @@ export default function KitPage() {
                       </Link>
                       <div className="glass mt-4 flex flex-1 flex-col p-6 transition-colors duration-500 group-hover:bg-white/75">
                         <div className="flex items-center justify-between gap-3">
-                          <p className="font-sans text-[0.75rem] tracking-[0.06em] text-periwinkle">PARTEA {p.nr}</p>
+                          <p className="font-sans text-[0.75rem] tracking-[0.06em] text-periwinkle">GHIDUL {p.nr}</p>
                           <span className="font-sans text-[0.75rem] text-ink-muted">
                             {p.pagini} pagini, {PRET_PARTE_LEI} de lei
                           </span>
@@ -216,7 +216,7 @@ export default function KitPage() {
                 />
                 <Carte3D
                   parte={PARTI[2]}
-                  eticheta="Raport personal, partea 3"
+                  eticheta="Raport personal, ghidul 3"
                   titlu="Raportul tău"
                   motto="Scris pe răspunsurile tale, cu plan pe 30 de zile"
                   deschisa
@@ -230,13 +230,13 @@ export default function KitPage() {
             <Reveal delay={0.1}>
               <p className="font-sans text-[0.85rem] text-periwinkle">Ce primești pentru {PRET_PARTE_LEI} de lei</p>
               <h2 className="mt-4 font-display text-4xl leading-tight text-ink sm:text-5xl">
-                Raportul tău și partea ta din ghid, <em className="not-italic text-periwinkle">într-un singur PDF</em>
+                Raportul tău și ghidul ales, <em className="not-italic text-periwinkle">într-un singur PDF</em>
               </h2>
               <ul className="mt-8 space-y-4">
                 {[
                   { titlu: "Raport personal", text: "Scris pe răspunsurile tale: ce arată, ce contează acum, fiecare zonă explicată." },
                   { titlu: "Plan pe 30 de zile", text: "Pași mici și concreți, săptămână cu săptămână, plus întrebări de reflecție." },
-                  { titlu: "Partea din ghid", text: "Capitolele care te privesc, cu ordinea în care merită citite în cazul tău." },
+                  { titlu: "Ghidul ales", text: "Capitolele care te privesc, cu ordinea în care merită citite în cazul tău." },
                   { titlu: "Al tău, oricând", text: "Pe ecran imediat după plată, în PDF și cu linkul pe email." },
                 ].map((x) => (
                   <li key={x.titlu} className="flex gap-4">
@@ -290,8 +290,8 @@ export default function KitPage() {
               <div className="flex flex-col gap-4 border-l-2 border-periwinkle bg-cream/70 px-6 py-5 sm:flex-row sm:items-center">
                 <BookOpen className="h-6 w-6 shrink-0 text-periwinkle" aria-hidden />
                 <p className="font-sans text-[0.92rem] leading-relaxed text-ink-soft">
-                  Fiecare parte vine din „{NUME_GHID}”, scris de Liliana Jgheban, și are introducerea, capitolele ei,
-                  concluziile și bibliografia ghidului.
+                  Fiecare ghid e scris de Liliana Jgheban și are introducerea, capitolele, concluziile și bibliografia
+                  lui.
                 </p>
               </div>
             </Reveal>
@@ -326,7 +326,7 @@ export default function KitPage() {
                 <p className="max-w-3xl font-display text-[1.5rem] italic leading-snug text-cream sm:text-[1.9rem]">
                   „Nu conflictele distrug relațiile, ci transformarea lor în conflicte distructive și nerezolvate.”
                 </p>
-                <footer className="mt-3 font-sans text-[0.85rem] text-cream/55">Liliana Jgheban, din ghid</footer>
+                <footer className="mt-3 font-sans text-[0.85rem] text-cream/55">Liliana Jgheban, din „{numeParte(PARTI[0])}”</footer>
               </blockquote>
             </Reveal>
           </div>
@@ -347,24 +347,24 @@ export default function KitPage() {
               />
             </Reveal>
             <Reveal delay={0.12}>
-              <p className="font-sans text-[0.85rem] text-periwinkle">Cine a scris ghidul</p>
+              <p className="font-sans text-[0.85rem] text-periwinkle">Cine a scris ghidurile</p>
               <h2 className="mt-3 font-display text-[2.2rem] leading-tight text-ink sm:text-[2.6rem]">
                 Liliana <em className="not-italic text-periwinkle">Jgheban</em>
               </h2>
               <p className="mt-5 font-sans text-[0.96rem] leading-[1.85] text-ink-soft">
                 Psihoterapeut integrativ și psiholog clinician, cu cabinet în București. Lucrează cu adulți, cupluri, copii și
-                părinți, și a scris ghidul pentru oamenii care trec printr-o criză de cuplu, o separare sau începutul unei
+                părinți, și a scris ghidurile pentru oamenii care trec printr-o criză de cuplu, o separare sau începutul unei
                 familii noi.
               </p>
               <p className="mt-4 font-sans text-[0.96rem] leading-[1.85] text-ink-soft">
-                Chestionarele și ghidul nu țin locul unei ședințe, dar sunt un prim pas bun: te ajută să pui în cuvinte ce
+                Chestionarele și ghidurile nu țin locul unei ședințe, dar sunt un prim pas bun: te ajută să pui în cuvinte ce
                 trăiești și să știi de unde să pornești.
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                 <DeschideGhidGeneral
                   className="inline-flex items-center justify-center gap-2 bg-periwinkle px-7 py-4 font-sans text-[0.93rem] text-cream transition-colors hover:bg-ink"
                 >
-                  Află de ce parte ai nevoie
+                  Află de ce ghid ai nevoie
                   <IconArrow className="h-5 w-5" />
                 </DeschideGhidGeneral>
                 <Link
@@ -430,13 +430,13 @@ export default function KitPage() {
                 Nu trebuie să știi încă ce vrei. <em className="not-italic text-periwinkle-light">Doar să vezi clar.</em>
               </h2>
               <p className="mx-auto mt-6 max-w-xl font-sans text-[0.98rem] leading-[1.85] text-cream/70">
-                Cinci minute de întrebări, gratuit. Apoi decizi tu dacă vrei raportul personal și partea din ghid care ți se
+                Cinci minute de întrebări, gratuit. Apoi decizi tu dacă vrei raportul personal și ghidul care ți se
                 potrivește.
               </p>
               <DeschideGhidGeneral
                 className="group mt-9 inline-flex items-center justify-center gap-3 bg-periwinkle-light px-9 py-4 font-sans text-[0.97rem] text-ink transition-colors hover:bg-cream"
               >
-                Află de ce parte ai nevoie
+                Află de ce ghid ai nevoie
                 <IconArrow className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
               </DeschideGhidGeneral>
             </Reveal>
@@ -451,7 +451,7 @@ export default function KitPage() {
                 {
                   icon: FileText,
                   titlu: "Materiale digitale",
-                  text: "Raportul și partea din ghid sunt în PDF. Le vezi imediat după plată, iar linkul îți vine pe email; verifică și folderul Spam.",
+                  text: "Raportul și ghidul sunt în PDF. Le vezi imediat după plată, iar linkul îți vine pe email; verifică și folderul Spam.",
                 },
                 {
                   icon: MessageCircle,
@@ -479,7 +479,7 @@ export default function KitPage() {
             ...PARTI.map((p) => ({
               "@context": "https://schema.org",
               "@type": "Product",
-              name: `Partea ${p.nr}: ${p.titlu}, din ${NUME_GHID}`,
+              name: numeParte(p),
               description: `${p.pentruCine} Cu raport personal, pe baza unui chestionar gratuit.`,
               image: `${SITE.url}/kit/opengraph-image`,
               brand: { "@type": "Brand", name: "Liliana Jgheban" },

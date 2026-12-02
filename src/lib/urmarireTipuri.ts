@@ -21,7 +21,7 @@ export const TRACK_LABELS = {
   plata: "Plată reușită",
   kit_start: "A început un chestionar",
   kit_gata: "A terminat chestionarul",
-  kit_plata: "A cerut partea din ghid",
+  kit_plata: "A cerut un ghid",
   contract_semnat: "Contract semnat",
   cont_nou: "Cont nou",
   abandon: "A lăsat programarea neterminată",

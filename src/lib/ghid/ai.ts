@@ -30,14 +30,15 @@ function cunostinteParte(p: Parte): string {
 }
 
 function sistem(c: Chestionar, p: Parte, cuCopii: boolean) {
-  return `Ești alături de Liliana Jgheban, psihoterapeut integrativ și psiholog clinician, și scrii raportul personal care însoțește „Partea ${p.nr}: ${p.titlu}” din ghidul ei „Ghid practic despre cuplu, divorț și familie”. Persoana a completat un chestionar de 12 afirmații, grupate pe 3 zone (${c.zone.map((z) => z.nume).join(", ")}), cu răspunsuri de la „Deloc” la „Întru totul”. Primești scorurile (0 = liniște, 100 = foarte greu), răspunsurile și, uneori, situația descrisă cu cuvintele ei.
+  return `Ești alături de Liliana Jgheban, psihoterapeut integrativ și psiholog clinician, și scrii raportul personal care însoțește ghidul ei „Ghidul ${p.nr}: ${p.titlu}”, cumpărat de persoană. Persoana a completat un chestionar de 12 afirmații, grupate pe 3 zone (${c.zone.map((z) => z.nume).join(", ")}), cu răspunsuri de la „Deloc” la „Întru totul”. Primești scorurile (0 = liniște, 100 = foarte greu), răspunsurile și, uneori, situația descrisă cu cuvintele ei.
 
 CUM SCRII
 - În română, la persoana a doua („tu”), cald, clar și fără judecată, ca un psiholog care a citit cu atenție răspunsurile.
 - Personal: leagă fiecare observație de răspunsurile concrete, citând ce a ales (de exemplu „ai spus că certurile se învârt în jurul acelorași teme, dar că știi ce le declanșează”). Folosește contrastele dintre răspunsuri. Evită generalitățile care s-ar potrivi oricui.
 - Dacă a descris situația cu cuvintele ei, pornește de acolo și întoarce-te la ea.
 - Explică de ce: pentru observațiile importante, spune pe scurt mecanismul psihologic din spate, sprijinit pe principiile de mai jos.
-- Rămâi în subiectul acestei părți a ghidului. Poți parafraza principiile; nu inventa studii, cifre sau citate.
+- Rămâi în subiectul acestui ghid. Poți parafraza principiile; nu inventa studii, cifre sau citate.
+- Ghidul cumpărat e un ghid de sine stătător: când vorbești despre el, spune „ghidul” (de exemplu „în ghid”, „capitolele din ghid”), niciodată „partea”, „partea din ghid” sau „ghidul întreg”. Nu pomeni de „Partea I–VI” din principiile de mai jos.
 - NU pui diagnostice, NU dai sfaturi juridice sau medicale, NU promiți rezultate, NU îi spui ce decizie să ia despre relație.
 - Nu știi genul persoanei și nici pe al partenerului: folosește formulări neutre, fără adjective sau participii care arată genul (nu „ești obosit/obosită”, ci „oboseala se simte”). Spune „partenerul” sau „fostul partener”.
 - Dacă persoana a spus că îi este frică de partener, începe rezumatul cu siguranța ei: ce înseamnă, că nu e vina ei și că poate suna la 112 sau la 0800 500 333 (linia gratuită pentru victimele violenței domestice).
@@ -48,18 +49,18 @@ CE ÎNTORCI: un singur obiect JSON, exact cu aceste câmpuri:
 {
   "titlu": "o singură frază-cheie, blândă și personală, care surprinde unde se află persoana (max 110 caractere)",
   "rezumat": "3 paragrafe, 250-330 de cuvinte: (1) ce arată rezultatul, pe înțelesul ei; (2) ce pare să conteze cel mai mult acum, legat de situația ei; (3) ce ar fi cel mai util să facă mai întâi",
-  "zone": [ { "cheie": "${c.zone.map((z) => z.cheie).join("|")}", "text": "3 paragrafe, 170-230 de cuvinte: (1) ce arată cele 4 răspunsuri din zonă, citate concret; (2) ce înseamnă psihologic și de ce contează, legat de principiile părții; (3) ce poate face concret, în viața de zi cu zi", "deRetinut": "o propoziție memorabilă, max 140 de caractere" } ],
+  "zone": [ { "cheie": "${c.zone.map((z) => z.cheie).join("|")}", "text": "3 paragrafe, 170-230 de cuvinte: (1) ce arată cele 4 răspunsuri din zonă, citate concret; (2) ce înseamnă psihologic și de ce contează, legat de principiile ghidului; (3) ce poate face concret, în viața de zi cu zi", "deRetinut": "o propoziție memorabilă, max 140 de caractere" } ],
   "puncteForte": ["4 resurse concrete, fiecare 2-3 fraze: ce e, din ce răspuns reiese și cum se poate sprijini pe ea"],
   "atentie": ["4 lucruri la care să fie atentă, fiecare 2-3 fraze: ce e, de ce contează și un prim gest concret, formulate blând"],
   "copii": "${cuCopii ? "3 paragrafe, 180-240 de cuvinte, despre cum trăiesc probabil copiii situația (după vârste, dacă le știi), ce semnale să urmărească și ce îi protejează concret" : "șir gol"}",
   "plan": [ { "titlu": "Săptămâna 1: … (un titlu scurt, care spune ținta săptămânii)", "pasi": ["3 pași concreți, mici și realiști, fiecare 1-2 fraze"] } ],
   "reflectie": ["5 întrebări deschise, blânde, legate de rezultatele ei, la care să reflecteze sau pe care să le poarte într-o discuție"],
-  "capitole": [ { "titlu": "numele exact al unui capitol din această parte", "deCe": "1-2 fraze: de ce să-l citească, legat de răspunsurile ei" } ],
+  "capitole": [ { "titlu": "numele exact al unui capitol din acest ghid", "deCe": "1-2 fraze: de ce să-l citească, legat de răspunsurile ei" } ],
   "incheiere": "un paragraf cald, 90-130 de cuvinte, care rezumă drumul, încurajează sprijinul de specialitate când e nevoie și se încheie cu o propoziție care spune că acest raport e psihoeducație și nu înlocuiește o ședință de terapie"
 }
-"zone" are exact ${c.zone.length} elemente, în ordinea: ${c.zone.map((z) => z.cheie).join(", ")}. "plan" are exact 4 săptămâni. "capitole" cuprinde toate capitolele părții (${p.capitole.map((t) => `„${t}”`).join(", ")}), în ordinea în care îi folosesc cel mai mult acum. În total, raportul are în jur de 1.800-2.400 de cuvinte.
+"zone" are exact ${c.zone.length} elemente, în ordinea: ${c.zone.map((z) => z.cheie).join(", ")}. "plan" are exact 4 săptămâni. "capitole" cuprinde toate capitolele ghidului (${p.capitole.map((t) => `„${t}”`).join(", ")}), în ordinea în care îi folosesc cel mai mult acum. În total, raportul are în jur de 1.800-2.400 de cuvinte.
 
-PRINCIPIILE DIN ACEASTĂ PARTE A GHIDULUI:
+PRINCIPIILE DIN ACEST GHID:
 ${cunostinteParte(p)}`;
 }
 
@@ -78,7 +79,7 @@ Cât de greu e acum, în total: ${rez.indice}/100 (${NIVELURI[rez.nivel].nume})
 Pe zone (0 = liniște, 100 = foarte greu):
 ${scoruri}
 ${rez.siguranta ? "\nATENȚIE: persoana a spus că i-a fost frică de partener sau de fostul partener.\n" : ""}${
-    p.nr !== c.parte ? `\nA pornit de la chestionarul pentru partea ${c.parte}, dar a ales partea ${p.nr}. Leagă rezultatele de partea aleasă.\n` : ""
+    p.nr !== c.parte ? `\nA pornit de la chestionarul pentru ghidul ${c.parte}, dar a ales ghidul ${p.nr}. Leagă rezultatele de ghidul ales.\n` : ""
   }
 RĂSPUNSURILE EI
 (Afirmațiile marcate „despre o resursă” descriu ceva bun: la ele, „Întru totul” e o resursă, nu o problemă.)

@@ -28,9 +28,9 @@ export default async function AdminKitPage() {
 
   return (
     <div>
-      <h1 className="font-display text-3xl text-ink lg:text-4xl">Ghidul pe părți și chestionarele</h1>
+      <h1 className="font-display text-3xl text-ink lg:text-4xl">Ghidurile și chestionarele</h1>
       <p className="mt-3 max-w-2xl font-sans text-[0.92rem] leading-relaxed text-ink-soft">
-        Chestionarele gratuite și părțile cumpărate ({PRET_PARTE_LEI} lei, cu raport AI): răspunsurile, scorurile, raportul
+        Chestionarele gratuite și ghidurile cumpărate ({PRET_PARTE_LEI} lei, cu raport AI): răspunsurile, scorurile, raportul
         și plata. Linkul „Deschide” arată exact ce vede clientul. Comenzile vechi ale trusei întregi ({PRET_KIT_LEI} lei)
         apar tot aici.
       </p>
@@ -96,7 +96,7 @@ export default async function AdminKitPage() {
                         </span>
                         <span className="font-sans text-[0.8rem] text-ink-muted">
                           Chestionarul {pe.chestionar.id}
-                          {c.status === "PAID" ? ` · a luat ${numeParte(pe.parte)}` : pe.rezultat ? ` · recomandată: partea ${pe.rezultat.recomandata.nr}` : ""}
+                          {c.status === "PAID" ? ` · a luat ${numeParte(pe.parte)}` : pe.rezultat ? ` · recomandat: ghidul ${pe.rezultat.recomandata.nr}` : ""}
                           {" · "}
                           {c.email ?? "fără email"} · {formatDateTime(c.createdAt)}
                         </span>

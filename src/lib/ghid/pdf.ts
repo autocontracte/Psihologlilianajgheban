@@ -6,7 +6,7 @@ import { PDFDocument, type PDFFont, type PDFImage, type RGB } from "pdf-lib";
 import { SITE } from "@/content/site";
 import { C, Document, H, LATIME, MX, W, dataRo, deseneazaLogo, hex, logo } from "../kit/pdf";
 import { NIVELURI, areCopiiMinori, type Raspunsuri, type Rezultat } from "./chestionare";
-import { NUME_GHID, numeParte, type Parte } from "./parti";
+import { numeParte, type Parte } from "./parti";
 import type { RaportParte } from "./raport";
 
 /* ----------------------------------------------------------------------------
@@ -41,9 +41,9 @@ export async function genereazaGhidPersonalPdf(date: DateGhid): Promise<Uint8Arr
     /* fără fotografie, coperta rămâne pe verde */
   }
 
-  d.doc.setTitle(`${numeParte(p)}, ghidul tău personal`);
+  d.doc.setTitle(`${numeParte(p)}, cu raportul tău personal`);
   d.doc.setAuthor("Liliana Jgheban, psihoterapeut");
-  d.doc.setSubject(`Raport personal și ${numeParte(p)} din „${NUME_GHID}”`);
+  d.doc.setSubject(`Raport personal și ${numeParte(p)}, de Liliana Jgheban`);
   d.doc.setCreator(SITE.url);
 
   /* ===== COPERTA ===== */
@@ -59,7 +59,7 @@ export async function genereazaGhidPersonalPdf(date: DateGhid): Promise<Uint8Arr
     d.scrie(text, (W - d.lat(text, font, marime)) / 2, y, font, marime, culoare, c);
   const spatiat = (text: string) => [...text].join(" ");
 
-  centru(spatiat(`RAPORT PERSONAL, PARTEA ${p.nr} DIN GHID`), H - 300, f.textSemi, 8, C.verdeDeschis);
+  centru(spatiat(`RAPORT PERSONAL, GHIDUL ${p.nr}`), H - 300, f.textSemi, 8, C.verdeDeschis);
   let yt = H - 348;
   for (const rand of d.rupe(p.titlu, f.titluBold, 34, 440)) {
     centru(rand, yt, f.titluBold, 34, C.crem);
@@ -100,7 +100,7 @@ export async function genereazaGhidPersonalPdf(date: DateGhid): Promise<Uint8Arr
   d.pagina.drawRectangle({ x: MX, y: d.y, width: 34, height: 2, color: C.verde });
   d.y -= 20;
   d.paragraf(
-    `Documentul are două părți. Întâi raportul tău personal, scris pe baza celor 12 răspunsuri din chestionar, pe trei zone: ${rez.zone.map((z) => z.nume.toLowerCase()).join(", ")}. Apoi „${numeParte(p)}” din ghidul Lilianei, cu capitolele care lucrează exact aceste zone.`,
+    `Documentul are două secțiuni. Întâi raportul tău personal, scris pe baza celor 12 răspunsuri din chestionar, pe trei zone: ${rez.zone.map((z) => z.nume.toLowerCase()).join(", ")}. Apoi ghidul „${numeParte(p)}”, scris de Liliana, cu capitolele care lucrează exact aceste zone.`,
     { culoare: C.cernealaMoale },
   );
   d.paragraf(
@@ -254,7 +254,7 @@ export async function genereazaGhidPersonalPdf(date: DateGhid): Promise<Uint8Arr
 
   /* ===== CE CITEȘTI ÎN PARTEA TA ===== */
   d.sectiune(
-    "Partea ta din ghid",
+    "Ghidul tău",
     "Ce să citești mai întâi",
     `„${numeParte(p)}” urmează imediat după raport. Pornind de la răspunsurile tale, iată ordinea în care capitolele te ajută cel mai mult:`,
     { paginaNoua: false },

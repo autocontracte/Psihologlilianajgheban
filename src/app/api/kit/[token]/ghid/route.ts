@@ -19,7 +19,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ tok
     return new NextResponse(new Uint8Array(bytes), {
       headers: {
         "Content-Type": "application/pdf",
-        "Content-Disposition": `attachment; filename*=UTF-8''${encodeURIComponent(pe.parte.fisier.replace(".pdf", "-Liliana-Jgheban.pdf"))}`,
+        "Content-Disposition": `attachment; filename*=UTF-8''${encodeURIComponent(pe.parte.fisier.replace(/^partea-/, "ghidul-").replace(".pdf", "-Liliana-Jgheban.pdf"))}`,
         "Cache-Control": "private, no-store",
       },
     });

@@ -50,7 +50,7 @@ const INTREBARI: { id: string; titlu: string; ajutor?: string; optiuni: readonly
 
 const CAUTARE = [
   "Citim ce ne-ai spus despre situația ta",
-  "Ne uităm prin cele 4 părți ale ghidului",
+  "Ne uităm prin cele 4 ghiduri",
   "Potrivim capitolele cu ce te apasă",
   "Am găsit ghidul potrivit pentru tine",
 ];
@@ -218,7 +218,7 @@ export function GhidGeneral() {
             <div className={s.textIntrare}>
               <p className="font-sans text-[0.8rem] tracking-[0.04em] text-sage">GHIDUL CARE ȚI SE POTRIVEȘTE</p>
               <h3 className="mt-2 font-display text-[1.7rem] leading-snug text-ink sm:text-[2rem]">
-                Partea {p.nr}: {p.titlu}
+                Ghidul {p.nr}: {p.titlu}
               </h3>
               <p className="mt-3 font-sans text-[0.93rem] leading-relaxed text-ink-soft">
                 Pentru că ai spus că {mic(r.situatia ?? "")}

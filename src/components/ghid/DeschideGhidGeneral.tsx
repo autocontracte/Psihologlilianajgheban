@@ -55,7 +55,7 @@ export function DeschideGhidGeneral({ children, className = "" }: { children: Re
               <div className="px-1 pt-10 sm:px-3">
                 <p className="px-6 font-sans text-[0.85rem] text-periwinkle sm:px-10">Chestionarul general, gratuit</p>
                 <h2 className="mt-2 px-6 font-display text-[1.9rem] leading-tight text-ink sm:px-10 sm:text-[2.3rem]">
-                  Află de ce parte <em className="not-italic text-periwinkle">ai nevoie</em>
+                  Află de ce ghid <em className="not-italic text-periwinkle">ai nevoie</em>
                 </h2>
               </div>
               <div className="p-1 sm:p-3">

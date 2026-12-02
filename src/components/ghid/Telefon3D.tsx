@@ -210,19 +210,19 @@ export function Telefon3D({
           {/* 5 · partea recomandată */}
           <div className={cl(5)}>
             <p className="font-sans text-sage" style={{ fontSize: "3.3cqw" }}>
-              Recomandată pentru tine
+              Recomandat pentru tine
             </p>
             <div className="mx-auto mt-[5cqw] w-[56cqw] shadow-[0_18px_30px_-14px_rgba(30,35,30,0.6)]" style={{ aspectRatio: "0.72" }}>
               <Coperta parte={P} />
             </div>
             <p className="mt-[5cqw] text-center font-display text-ink" style={{ fontSize: "5.6cqw" }}>
-              Partea 1: {P.titlu}
+              Ghidul 1: {P.titlu}
             </p>
             <p className="mt-[1.5cqw] text-center font-sans text-ink-soft" style={{ fontSize: "3.3cqw" }}>
-              Raport personal + {P.pagini} de pagini din ghid
+              Raport personal + ghidul de {P.pagini} de pagini
             </p>
             <div className="mt-auto bg-periwinkle py-[4cqw] text-center font-sans text-cream" style={{ fontSize: "4.1cqw" }}>
-              Obține partea 1 pentru {PRET_PARTE_LEI} de lei
+              Obține ghidul 1 pentru {PRET_PARTE_LEI} de lei
             </div>
           </div>
 

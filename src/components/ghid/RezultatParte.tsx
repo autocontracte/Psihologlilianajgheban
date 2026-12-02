@@ -53,7 +53,7 @@ export function RezultatParte({
         <p className="mx-auto mt-4 max-w-xl font-sans text-[0.92rem] leading-relaxed text-ink-soft">
           {platit
             ? "Citește-l în liniște, pe bucăți, și revino la el. Linkul acestei pagini e doar al tău."
-            : "Mai jos vezi ce arată răspunsurile tale pe cele trei zone și ce parte a ghidului ți se potrivește acum."}
+            : "Mai jos vezi ce arată răspunsurile tale pe cele trei zone și ce ghid ți se potrivește acum."}
         </p>
       </header>
 
@@ -63,8 +63,8 @@ export function RezultatParte({
             <Descarcare
               href={`/api/kit/${token}/raport`}
               icon={FileText}
-              titlu="Raportul tău și partea din ghid"
-              detaliu={`Un singur PDF: raportul, apoi ${parte.pagini} de pagini din ghid`}
+              titlu="Raportul tău și ghidul"
+              detaliu={`Un singur PDF: raportul, apoi ghidul de ${parte.pagini} de pagini`}
             />
           ) : (
             <div className="glass flex items-center gap-4 p-5 opacity-70">
@@ -72,7 +72,7 @@ export function RezultatParte({
                 <FileText className="h-5 w-5" aria-hidden />
               </span>
               <div>
-                <p className="font-display text-[1.1rem] text-ink">Raportul tău și partea din ghid</p>
+                <p className="font-display text-[1.1rem] text-ink">Raportul tău și ghidul</p>
                 <p className="font-sans text-[0.8rem] text-ink-muted">PDF-ul e gata imediat după ce se scrie raportul</p>
               </div>
             </div>
@@ -80,7 +80,7 @@ export function RezultatParte({
           <Descarcare
             href={`/api/kit/${token}/ghid`}
             icon={BookOpen}
-            titlu={`Doar partea ${parte.nr} din ghid`}
+            titlu={`Doar ghidul ${parte.nr}`}
             detaliu={`PDF, ${parte.pagini} de pagini`}
           />
         </div>
@@ -151,14 +151,14 @@ export function RezultatParte({
           <div>
           <p className="font-sans text-[0.8rem] tracking-[0.04em] text-sage">PASUL URMĂTOR</p>
           <h2 className="mt-2 font-display text-[1.8rem] leading-tight text-ink sm:text-[2.1rem]">
-            Partea din ghid care ți se potrivește
+            Ghidul care ți se potrivește
           </h2>
           <p className="mt-3 font-sans text-[0.93rem] leading-relaxed text-ink-soft">
-            Din ce ne-ai spus despre situația ta, cea mai potrivită acum este{" "}
+            Din ce ne-ai spus despre situația ta, cel mai potrivit acum este{" "}
             <strong className="font-semibold text-ink">„{numeParte(rez.recomandata)}”</strong>.
             {rez.aChestionarului &&
-              ` Ai pornit de la partea ${rez.aChestionarului.nr}; o poți alege și pe ea.`}{" "}
-            Cu ea primești raportul tău personal, scris pe răspunsurile de mai sus.
+              ` Ai pornit de la ghidul ${rez.aChestionarului.nr}; îl poți alege și pe el.`}{" "}
+            Cu el primești raportul tău personal, scris pe răspunsurile de mai sus.
           </p>
           </div>
           <Carte3D parte={rez.recomandata} rotatieY={-26} rotatieX={5} grosime={16} className="mx-auto w-[8.5rem] sm:w-[10rem]" />
@@ -347,7 +347,7 @@ function RaportPeEcran({ ai, rez, parte }: { ai: RaportParte; rez: Rezultat; par
       )}
 
       <section className="glass p-7 sm:p-10">
-        <Titlu kicker="Partea ta din ghid">Ce să citești mai întâi</Titlu>
+        <Titlu kicker="Ghidul tău">Ce să citești mai întâi</Titlu>
         <ol className="mt-6 space-y-3">
           {(ai.capitole.length ? ai.capitole : parte.capitole.map((t) => ({ titlu: t, deCe: "" }))).map((c) => (
             <li key={c.titlu} className="flex items-start gap-3">
