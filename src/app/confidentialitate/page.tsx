@@ -61,7 +61,7 @@ const sections: LegalSection[] = [
       "Stripe: procesarea plăților cu cardul.",
       "Resend: trimiterea emailurilor automate (confirmări de programare, linkul către trusă).",
       "Google (Google Calendar): programările apar în calendarul Lilianei, cu numele, telefonul, emailul tău și serviciul ales.",
-      "Google (Google Ads): află că ai ajuns pe site dintr-o reclamă și dacă ai făcut o programare (cu un cod al programării și prețul ședinței), ai apăsat pe telefon sau pe WhatsApp ori ai început o conversație cu Ana. Nu primește numele, emailul, telefonul, serviciul ales sau ce i-ai scris Anei.",
+      "Google (Google Ads): află că ai ajuns pe site dintr-o reclamă și dacă ai făcut o programare (cu un cod al programării și prețul ședinței), ai cumpărat un ghid (cu un cod al comenzii și prețul), ai apăsat pe telefon sau pe WhatsApp ori ai început o conversație cu Ana. Nu primește numele, emailul, telefonul, serviciul sau ghidul ales ori ce i-ai scris Anei.",
       "OpenAI: generează răspunsurile Anei și interpretarea din raportul trusei. Primește textul întrebărilor, respectiv răspunsurile la test, fără numele sau datele tale de contact.",
       "Cloudflare: redirecționarea emailurilor trimise la adresa cabinetului.",
     ],

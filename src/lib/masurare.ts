@@ -8,9 +8,9 @@
    estimează conversiile. După „Accept" consimțământul trece pe acordat.
 
    Ce trimitem: că cineva a ajuns pe site dintr-un anunț, că a apăsat pe
-   telefon sau WhatsApp, că a început o conversație cu Ana și că a făcut o
+   telefon sau WhatsApp, că a început o conversație cu Ana, că a făcut o
    programare (cu id-ul programării, ca să nu se numere de două ori, și
-   prețul ședinței). Nu trimitem nume, email, telefon sau serviciul ales —
+   prețul ședinței) și că a cumpărat un ghid (cu id-ul comenzii și prețul). Nu trimitem nume, email, telefon sau serviciul ales —
    e un cabinet de psihoterapie, iar Google nu are ce căuta în datele astea.
    Personalizarea reclamelor rămâne oprită (ad_personalization: denied).
    ========================================================================== */
@@ -21,6 +21,7 @@ const ETICHETA_VIZITA = "MG2UCL_crLEdEN-35_1E";
 const ETICHETA_TELEFON = "qbUZCMPu57EdEN-35_1E";
 const ETICHETA_WHATSAPP = "yMNgCJKw6LEdEN-35_1E";
 const ETICHETA_ANA = "1ikICJWw6LEdEN-35_1E";
+const ETICHETA_GHID = "aXlLCMOfw8MdEN-35_1E";
 
 export const CHEIE_COOKIE_URI = "lj-cookie-uri";
 export const EVENIMENT_ALEGERE = "lj-cookie-uri-alegere";
@@ -126,4 +127,17 @@ export function masoaraProgramarea(id: string, valoare?: number) {
     transaction_id: id,
     ...(valoare ? { value: valoare, currency: "RON" } : {}),
   });
+}
+
+/** Ghid cumpărat (plătit). Id-ul comenzii ține conversia unică dacă omul
+    revine pe pagina rezultatului. `valoare` în lei. */
+export function masoaraCumparareaGhidului(id: string, valoare: number) {
+  try {
+    const cheie = `lj-ghid-${id}`;
+    if (localStorage.getItem(cheie)) return;
+    localStorage.setItem(cheie, "1");
+  } catch {
+    /* fără stocare: Google deduplică oricum după transaction_id */
+  }
+  conversie(ETICHETA_GHID, { transaction_id: id, value: valoare, currency: "RON" });
 }

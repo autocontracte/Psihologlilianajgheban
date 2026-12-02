@@ -28,6 +28,7 @@ import { platileSuntActive, stripe } from "@/lib/stripe";
 import { RezultatParte } from "@/components/ghid/RezultatParte";
 import { dateParte } from "@/lib/ghid/comanda";
 import { citesteRaportParte } from "@/lib/ghid/raport";
+import { MasoaraCumpararea } from "./MasoaraCumpararea";
 
 export const metadata = {
   title: "Rezultatul tău",
@@ -64,6 +65,9 @@ export default async function RezultatKit({ params }: { params: Promise<{ token:
     return (
       <>
         <Nav />
+        {comanda.status === "PAID" && comanda.amount > 0 && (
+          <MasoaraCumpararea id={comanda.id} valoare={comanda.amount / 100} />
+        )}
         <main className="relative overflow-hidden bg-cream-warm">
           <Lumina din="dreapta" />
           <div className="relative mx-auto max-w-4xl px-6 pb-24 pt-36 lg:px-10 lg:pt-44">
