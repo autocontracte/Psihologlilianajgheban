@@ -11,7 +11,7 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { HERO, PHOTOS } from "@/content/site";
 import { IconArrow, IconOffice, IconSend } from "../ui/Icons";
 import { AnaFace } from "../ana/AnaFace";
@@ -142,15 +142,13 @@ export function Hero() {
           {/* Eticheta de sticlă, pe un plan și mai apropiat. Pe telefon stau
               pe fotografie; de la tabletă în sus ies în afara ramei. */}
           <motion.div style={{ y: chipY, x: chipX }} className="pointer-events-none absolute inset-0">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.9, delay: 0.9, ease: [0.22, 1, 0.36, 1] }}
-              className="glass-strong absolute left-3 top-[10%] flex items-center gap-2.5 px-4 py-3 sm:-left-10 sm:top-[16%] lg:-left-14"
+            <div
+              style={{ "--d": "0.9s", "--w": "0.9s" } as CSSProperties}
+              className="hero-apare glass-strong absolute left-3 top-[10%] flex items-center gap-2.5 px-4 py-3 sm:-left-10 sm:top-[16%] lg:-left-14"
             >
               <IconOffice className="h-5 w-5 text-periwinkle" />
               <span className="font-sans text-[0.88rem] text-ink">În cabinet și online</span>
-            </motion.div>
+            </div>
           </motion.div>
         </motion.div>
 
@@ -165,11 +163,9 @@ export function Hero() {
 /** Fotografia Lilianei, în rama de sticlă. */
 function Portret() {
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 1.1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-      className="glass p-1 sm:p-2 lg:p-2.5"
+    <div
+      style={{ "--d": "1.1s", "--w": "0.1s" } as CSSProperties}
+      className="hero-apare glass p-1 sm:p-2 lg:p-2.5"
     >
       <div className="relative aspect-[4/5] w-full overflow-hidden">
         <Image
@@ -181,7 +177,7 @@ function Portret() {
           className="object-cover object-[50%_20%]"
         />
       </div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -237,52 +233,36 @@ function CasetaHero() {
   return (
     <div className="relative flex flex-col">
       {/* Prezentarea (pe telefon, sub Ana) */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1.2, delay: 0.1, ease }}
+      <div
+        style={{ "--d": "0.6s" } as CSSProperties}
         aria-hidden={chat || undefined}
-        className="glass-strong px-6 pb-8 pt-7 sm:px-10 sm:pb-10 sm:pt-10 lg:!bg-white/45 lg:px-12 lg:pb-12 lg:pt-12"
+        className="hero-apare glass-strong px-6 pb-8 pt-7 sm:px-10 sm:pb-10 sm:pt-10 lg:!bg-white/45 lg:px-12 lg:pb-12 lg:pt-12"
       >
         {/* Titlul principal. Pentru Google se citește „Liliana Jgheban — Psihoterapeut
             integrativ în București" (numele întâi, apoi
             ce și unde); pe ecran rândul mic stă deasupra numelui. */}
         <h1 className="flex flex-col-reverse">
-          <motion.span
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.9, delay: 0.4, ease }}
-            className="mt-3 block font-display text-[2.5rem] font-medium leading-[1.05] tracking-tight text-periwinkle sm:text-6xl lg:text-[4rem]"
-          >
+          {/* Numele e cel mai mare element din primul ecran (LCP): apare odată
+              cu caseta, fără întârziere proprie. */}
+          <span className="mt-3 block font-display text-[2.5rem] font-medium leading-[1.05] tracking-tight text-periwinkle sm:text-6xl lg:text-[4rem]">
             {HERO.name}
             <span className="sr-only">, </span>
-          </motion.span>
-          <motion.span
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.3, ease }}
-            className="block font-sans text-[0.98rem] font-medium text-ink"
-          >
+          </span>
+          <span className="block font-sans text-[0.98rem] font-medium text-ink">
             {HERO.eyebrow}
-          </motion.span>
+          </span>
         </h1>
 
-
-
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.65, ease }}
-          className="mt-6 hidden font-sans text-[1rem] leading-[1.8] text-ink-soft sm:block"
+        <p
+          style={{ "--w": "0.35s" } as CSSProperties}
+          className="hero-apare mt-6 hidden font-sans text-[1rem] leading-[1.8] text-ink-soft sm:block"
         >
           {HERO.intro}
-        </motion.p>
+        </p>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.8, ease }}
-          className="mt-7 flex flex-col gap-3 sm:flex-row"
+        <div
+          style={{ "--w": "0.5s" } as CSSProperties}
+          className="hero-apare mt-7 flex flex-col gap-3 sm:flex-row"
         >
           <Link
             href={HERO.ctaPrimary.href}
@@ -291,16 +271,14 @@ function CasetaHero() {
             {HERO.ctaPrimary.label}
             <IconArrow className="h-5 w-5 transition-transform duration-400 group-hover:translate-x-1" />
           </Link>
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
 
       {/* Ana — blocul ei, separat: pe telefon primul, de la tabletă sub prezentare */}
       {!gata && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1.2, delay: 0.5, ease }}
-          className="glass-strong order-first mb-4 p-4 sm:order-none sm:mb-0 sm:mt-4 sm:p-5 lg:!bg-white/55"
+        <div
+          style={{ "--d": "0.9s", "--w": "0.25s" } as CSSProperties}
+          className="hero-apare glass-strong order-first mb-4 p-4 sm:order-none sm:mb-0 sm:mt-4 sm:p-5 lg:!bg-white/55"
         >
           <div className="flex items-center gap-3">
             <AnaFace size={46} mood={mood} />
@@ -377,7 +355,7 @@ function CasetaHero() {
               </motion.div>
             )}
           </AnimatePresence>
-        </motion.div>
+        </div>
       )}
 
       {/* Chatul — apare printr-un fade peste toată coloana */}
